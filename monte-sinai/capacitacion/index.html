@@ -68,6 +68,10 @@ p{margin:0}
 /* Lo que hace falta */
 .pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
 .paso{background:var(--panel);border-radius:20px;padding:22px}
+.pasos{counter-reset:paso}
+.paso{counter-increment:paso}
+.paso::before{content:counter(paso);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--azul);color:#fff;font:800 19px "Plus Jakarta Sans",Inter,sans-serif;margin-bottom:14px}
+.paso.pago::before{background:var(--menta);color:#05322b}
 .paso h3{margin-bottom:8px}
 .paso p{color:var(--soft)}
 .paso.pago{background:var(--hondo);color:#fff}
