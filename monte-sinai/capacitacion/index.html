@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capacitación Medical Hub</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0c1220);--ink:light-dark(#0d1b33,#e8eefc);--soft:light-dark(#51607a,#a6b3cc);
+  --azul:#0b5cf5;--azul2:light-dark(#0848c4,#0a3fa8);--hondo:#06205c;--menta:#2ee6c5;
+  --linea:light-dark(#dfe6f3,#24304a);--panel:light-dark(#f3f6fc,#141c2e);--card:light-dark(#ffffff,#18223a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.01em}
+h3{font-size:19px}
+p{margin:0}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.scroll{overflow-x:auto}
+
+/* Firma */
+.firma .in{display:flex;flex-wrap:wrap;align-items:center;gap:22px 28px;border-top:1px solid var(--linea);padding-top:clamp(28px,4vw,44px)}
+.firma img{width:112px;height:112px;border-radius:50%;object-fit:cover;flex-shrink:0;box-shadow:0 10px 26px rgba(6,32,92,.18)}
+.firma .nota{color:var(--soft);font-size:15px;margin-bottom:8px;max-width:52ch}
+.firma .nom{font:800 24px "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.01em}
+.firma .cargo{color:var(--soft);font-size:15px;margin-top:2px}
+.firma .enl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.firma .enl a{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:99px;border:1px solid var(--linea);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;background:var(--card)}
+.firma .enl a:hover{border-color:var(--azul);color:var(--azul)}
+.firma .enl svg{width:16px;height:16px;flex-shrink:0}
+
+/* Adelanto en video */
+.adelanto{background:var(--hondo);color:#fff;position:relative;overflow:hidden}
+.adelanto::before{content:"";position:absolute;inset:-40% 55% auto -10%;height:110%;background:radial-gradient(closest-side,rgba(46,230,197,.22),transparent);pointer-events:none}
+.adelanto .in{position:relative;display:grid;gap:clamp(20px,3vw,32px)}
+.adelanto .tit{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
+.adelanto .eti{display:inline-block;font:700 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--menta);margin-bottom:10px}
+.adelanto h2{font-size:clamp(28px,4vw,46px);letter-spacing:-.02em}
+.adelanto .tit p{color:#c3d3f5;max-width:46ch;font-size:17px}
+.pantalla{border-radius:clamp(14px,2vw,24px);overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);aspect-ratio:16/9}
+.pantalla video{display:block;width:100%;height:100%}
+.modulos{display:flex;flex-wrap:wrap;gap:8px}
+.modulos span{padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.1);font-size:14px;font-weight:600;color:#e3ecff}
+
+/* Portada */
+.hero{background:var(--azul);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -55% 45%;height:120%;background:radial-gradient(closest-side,rgba(46,230,197,.28),transparent);pointer-events:none}
+.hero .in{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;position:relative;z-index:1}
+.marca{display:inline-flex;background:#fff;border-radius:14px;padding:12px 18px;margin-bottom:24px;box-shadow:0 8px 24px rgba(6,32,92,.25)}
+.marca img{display:block;height:auto;width:clamp(170px,22vw,230px);max-width:100%}
+.hero h1{font-size:clamp(34px,5vw,52px);letter-spacing:-.02em}
+.hero .sub{font-size:18px;margin-top:16px;color:#dce8ff;max-width:34ch}
+.chip{display:inline-block;margin-top:22px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.14);font-size:14px;font-weight:600}
+.semana{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dia{background:rgba(255,255,255,.1);border-radius:18px;padding:14px 12px;display:grid;gap:8px;align-content:start}
+.dia b{font:800 15px "Plus Jakarta Sans",sans-serif}
+.dia small{display:block;font-size:13px;color:#c8d8ff;margin-top:-6px}
+.ses{background:#fff;color:var(--hondo);border-radius:12px;padding:10px 11px;font-size:13.5px;line-height:1.3;font-weight:600}
+.ses span{display:block;font-weight:500;color:#4a5c80;margin-top:3px}
+.ses.l{min-height:96px}.ses.c{min-height:66px}
+.ses.real{background:var(--menta);color:#05322b}.ses.real span{color:#0b4a40}
+
+/* Lo que hace falta */
+.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.paso{background:var(--panel);border-radius:20px;padding:22px}
+.paso h3{margin-bottom:8px}
+.paso p{color:var(--soft)}
+.paso.pago{background:var(--hondo);color:#fff}
+.paso.pago p{color:#cdd9f5}
+.paso.pago strong{color:var(--menta)}
+
+/* Sesiones */
+.lista{display:grid;gap:14px;margin-top:28px}
+.fila{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:20px;background:var(--card);border:1px solid var(--linea);border-radius:20px;padding:22px}
+.cuando b{display:block;font:800 18px "Plus Jakarta Sans",sans-serif}
+.cuando span{color:var(--soft);font-size:15px}
+.dur{display:inline-block;margin-top:10px;font:700 14px Inter,sans-serif;padding:4px 10px;border-radius:99px;background:light-dark(#e6efff,#1d2c52);color:var(--azul)}
+.dur.l{background:var(--azul);color:#fff}
+.fila h3{margin-bottom:6px}
+.quien{color:var(--soft);font-size:15px}
+.fila ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.fila .meta{grid-column:2/-1;font-size:15px;border-top:1px solid var(--linea);padding-top:12px;color:var(--soft)}
+.fila .meta b{color:var(--ink)}
+.fila.real{background:var(--menta);border-color:transparent;color:#05322b}
+.fila.real .quien,.fila.real .cuando span,.fila.real .meta{color:#0b4a40}
+.fila.real .meta{border-color:rgba(5,50,43,.2)}.fila.real .meta b{color:#05322b}
+
+/* Cómo es una sesión */
+.formato{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px}
+.barra{display:flex;height:58px;border-radius:14px;overflow:hidden;margin:12px 0 10px}
+.barra div{display:grid;place-items:center;font-weight:600;font-size:14px;color:#fff;padding-inline:4px;text-align:center;line-height:1.15}
+.b1{background:var(--hondo)}.b2{background:var(--azul)}.b3{background:#0fa58c}
+.leyenda{display:grid;gap:6px;color:var(--soft);font-size:15px}
+.leyenda b{color:var(--ink)}
+
+/* Principios */
+.principios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px;margin-top:28px}
+.principios h3{font-size:17px;margin-bottom:6px}
+.principios p{color:var(--soft)}
+
+/* Decisiones */
+.decide{background:var(--panel)}
+.dec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.dec div{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--linea)}
+.dec b{display:block;font:800 26px "Plus Jakarta Sans",sans-serif;color:var(--azul);margin-bottom:4px}
+.dec h3{font-size:17px;margin-bottom:6px}
+.dec p{color:var(--soft);font-size:15px}
+.pie{color:var(--soft);font-size:14px;text-align:center}
+
+@media(max-width:900px){
+  .hero .in{grid-template-columns:minmax(0,1fr)}
+  .pasos,.principios{grid-template-columns:minmax(0,1fr)}
+  .dec{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fila{grid-template-columns:minmax(0,1fr)}
+  .fila .meta{grid-column:auto}
+  .formato{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+  .semana{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dec{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="in">
+    <div>
+      <div class="marca"><img src="logo.png" alt="Medical Hub OS" width="1320" height="182"></div>
+      <h1>Capacitación del equipo, del viernes 18 al martes 22 de diciembre</h1>
+      <p class="sub">Una propuesta por área, para que cada persona aprenda en su propio usuario lo que va a usar desde el primer día.</p>
+      <span class="chip">Propuesta para confirmar</span>
+    </div>
+    <div class="semana" aria-label="Calendario propuesto">
+      <div class="dia"><b>Viernes 18</b><small>Recepción y administración</small>
+        <div class="ses l">Recepción<span>90 min</span></div>
+        <div class="ses c">Caja<span>60 min</span></div>
+        <div class="ses l">Administración<span>90 min</span></div>
+      </div>
+      <div class="dia"><b>Sábado 19</b><small>Atención clínica</small>
+        <div class="ses c">Médicos y optometría<span>60 min</span></div>
+        <div class="ses c">Enfermería<span>60 min</span></div>
+      </div>
+      <div class="dia"><b>Lunes 21</b><small>Óptica y Dirección</small>
+        <div class="ses c">Óptica Shalom<span>60 min</span></div>
+        <div class="ses c">Dirección<span>60 min</span></div>
+      </div>
+      <div class="dia"><b>Martes 22</b><small>Arranque</small>
+        <div class="ses real" style="min-height:150px">Primer día real, acompañados<span>Todo el día</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band adelanto" aria-labelledby="adelanto">
+  <div class="in">
+    <div class="tit">
+      <div>
+        <span class="eti">Un adelanto</span>
+        <h2 id="adelanto">Así funciona su sistema operativo</h2>
+      </div>
+      <p>En poco más de un minuto, el recorrido de un paciente: de la cita a la factura, y hasta su celular. Es lo que cada área va a practicar en su sesión.</p>
+    </div>
+    <div class="pantalla">
+      <video src="recorrido.mp4" poster="portada-video.jpg" controls playsinline preload="metadata" aria-label="Recorrido de Medical Hub OS, con datos de ejemplo"></video>
+    </div>
+    <div class="modulos" aria-label="Lo que aparece en el video">
+      <span>Agenda</span><span>Pacientes en la clínica</span><span>Sala de espera</span><span>Mi consulta</span><span>Expediente y estudios</span><span>Punto de venta</span><span>Facturación</span><span>Compras e inventario</span><span>Portal del paciente</span><span>Configuración</span>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Para que todo salga bien, le pedimos tres cosas</h2>
+    <div class="pasos">
+      <div class="paso">
+        <h3>Confirmar horarios y personas</h3>
+        <p>Revisar el calendario, ajustar el horario de cada sesión a la consulta y confirmar quién asiste. Lo que no le acomode lo movemos.</p>
+      </div>
+      <div class="paso">
+        <h3>Datos cargados antes del viernes</h3>
+        <p>Precios de los servicios y productos de Óptica Shalom, y los correos que faltan. Con eso cada persona practica con casos reales y ya tiene su usuario listo.</p>
+      </div>
+      <div class="paso pago">
+        <h3>Completar el pago de la entrega</h3>
+        <p>Le pedimos completar el pago restante <strong>a más tardar el lunes 21 de diciembre</strong>, antes de terminar el último día de capacitación. Con eso cerramos la etapa de entrega y arrancamos el acompañamiento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <h2>Cada área aprende solo lo que va a usar</h2>
+    <div class="lista">
+      <article class="fila">
+        <div class="cuando"><b>Viernes 18</b><span>Recepción</span><br><span class="dur l">90 min</span></div>
+        <div><h3>Recepción</h3><p class="quien">Jennifer, Leticia y Soraida. Ángeles puede sumarse.</p></div>
+        <ul><li>Buscar pacientes y dar de alta uno nuevo</li><li>Agenda: agendar, mover, bloquear y ver por día, semana o mes</li><li>Registrar la llegada y la sala de espera</li><li>Portal del paciente</li></ul>
+        <p class="meta"><b>Al terminar:</b> recibe a un paciente con cita y a uno sin cita, de principio a fin.</p>
+      </article>
+      <article class="fila">
+        <div class="cuando"><b>Viernes 18</b><span>Caja</span><br><span class="dur">60 min</span></div>
+        <div><h3>Caja</h3><p class="quien">Genesis y quien la cubra.</p></div>
+        <ul><li>Abrir caja y cobrar con efectivo, tarjeta o transferencia</li><li>Abonos y saldos pendientes</li><li>Registrar gastos y hacer el corte</li><li>Emitir la factura</li></ul>
+        <p class="meta"><b>Al terminar:</b> abre, cobra, registra un gasto y cierra la caja cuadrada.</p>
+      </article>
+      <article class="fila">
+        <div class="cuando"><b>Viernes 18</b><span>Administración</span><br><span class="dur l">90 min</span></div>
+        <div><h3>Administración</h3><p class="quien">Elvira y Genesis.</p></div>
+        <ul><li>Compras, proveedores e inventario</li><li>Finanzas, facturación y costos de operación</li><li>Personas, roles y permisos</li><li>Catálogos y precios</li></ul>
+        <p class="meta"><b>Al terminar:</b> registra una compra, ajusta un precio, da acceso a una persona y lee el resultado del mes.</p>
+      </article>
+      <article class="fila">
+        <div class="cuando"><b>Sábado 19</b><span>Atención clínica</span><br><span class="dur">60 min</span></div>
+        <div><h3>Médicos y optometría</h3><p class="quien">Dr. Méndez, Dra. Damaris, Dr. Daniel, Dra. Dulce Gabriela, Dr. Javier y Blanca.</p></div>
+        <ul><li>Mi consulta: quién sigue y su historia</li><li>Expediente y estudios</li><li>Receta</li><li>Cotizar una cirugía</li></ul>
+        <p class="meta"><b>Al terminar:</b> atiende una consulta completa y deja la receta y la cotización listas.</p>
+      </article>
+      <article class="fila">
+        <div class="cuando"><b>Sábado 19</b><span>Atención clínica</span><br><span class="dur">60 min</span></div>
+        <div><h3>Enfermería</h3><p class="quien">Andoni, Dulce Rosario, Eliam, Martín y Mayra.</p></div>
+        <ul><li>Preparación del paciente</li><li>Estudios de diagnóstico</li><li>Cirugía, paso a paso</li><li>Material e inventario de quirófano</li></ul>
+        <p class="meta"><b>Al terminar:</b> lleva a un paciente de la preparación a la cirugía y registra el material que se usó.</p>
+      </article>
+      <article class="fila">
+        <div class="cuando"><b>Lunes 21</b><span>Óptica</span><br><span class="dur">60 min</span></div>
+        <div><h3>Óptica Shalom</h3><p class="quien">Daniela y Ángeles.</p></div>
+        <ul><li>Venta de lentes a partir de la receta</li><li>Orden al laboratorio</li><li>Inventario de armazones y micas</li><li>Entrega al paciente</li></ul>
+        <p class="meta"><b>Al terminar:</b> vende unos lentes, manda la orden y registra la entrega.</p>
+      </article>
+      <article class="fila">
+        <div class="cuando"><b>Lunes 21</b><span>Dirección</span><br><span class="dur">60 min</span></div>
+        <div><h3>Dirección</h3><p class="quien">Dr. Méndez.</p></div>
+        <ul><li>Indicadores del día y del mes</li><li>Reportes por unidad: Monte Sinaí y Óptica Shalom</li><li>Ventas, cirugías y resultados</li></ul>
+        <p class="meta"><b>Al terminar:</b> sabe dónde ver cómo va cada unidad sin pedir un reporte.</p>
+      </article>
+      <article class="fila real">
+        <div class="cuando"><b>Martes 22</b><span>Arranque</span></div>
+        <div><h3>Primer día real, acompañados</h3><p class="quien">Todo el equipo.</p></div>
+        <ul><li>Operación normal con Medical Hub</li><li>Dudas resueltas en el momento</li><li>Anotamos cada ajuste que haga falta</li></ul>
+        <p class="meta"><b>Al terminar:</b> la clínica opera con Medical Hub y empieza el acompañamiento de enero y febrero.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <h2>Cada sesión es práctica, no una presentación</h2>
+    <div class="formato">
+      <div>
+        <h3>Sesiones de 90 minutos</h3>
+        <div class="barra" role="img" aria-label="15 minutos de introducción, 60 de práctica y 15 de dudas">
+          <div class="b1" style="width:16.7%">15</div><div class="b2" style="width:66.6%">60 min de práctica</div><div class="b3" style="width:16.7%">15</div>
+        </div>
+      </div>
+      <div>
+        <h3>Sesiones de 60 minutos</h3>
+        <div class="barra" role="img" aria-label="10 minutos de introducción, 40 de práctica y 10 de dudas">
+          <div class="b1" style="width:16.7%">10</div><div class="b2" style="width:66.6%">40 min de práctica</div><div class="b3" style="width:16.7%">10</div>
+        </div>
+      </div>
+    </div>
+    <div class="leyenda" style="margin-top:6px">
+      <p><b>Inicio:</b> para qué sirve y cómo se entra.</p>
+      <p><b>Práctica:</b> cada persona en su equipo, con su usuario, resolviendo casos reales en una clínica de práctica donde nada afecta a los pacientes.</p>
+      <p><b>Cierre:</b> dudas y la lista de «ya lo sé hacer» de su área.</p>
+    </div>
+
+    <div class="principios">
+      <div><h3>En grupos chicos, por área</h3><p>Cada quien aprende lo de su puesto, sin perder tiempo en lo de otros.</p></div>
+      <div><h3>Se comprueba, no se supone</h3><p>Al final cada persona completa su lista de «ya lo sé hacer». Si algo falta, se repasa.</p></div>
+      <div><h3>Una persona clave por área</h3><p>Ella apoya a sus compañeros y enseña a quien llegue nuevo.</p></div>
+      <div><h3>Guía por puesto</h3><p>Cada área recibe su guía para consultar cuando lo necesite.</p></div>
+      <div><h3>Asistente siempre a la mano</h3><p>Dentro del sistema, el botón «¿Dudas? Pregúntame» responde cómo hacer cada cosa.</p></div>
+      <div><h3>Usuario listo antes de llegar</h3><p>Cada persona recibe su invitación por correo y crea su contraseña antes de su sesión.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band decide">
+  <div class="in">
+    <h2>Cuatro cosas que usted decide</h2>
+    <div class="dec">
+      <div><b>1</b><h3>Día de arranque</h3><p>Sugerimos el martes 22, con todos ya capacitados. Si prefiere el lunes, adelantamos Óptica y Dirección.</p></div>
+      <div><b>2</b><h3>Presencial o en línea</h3><p>Sugerimos presencial para recepción y caja, porque ahí la práctica rinde más.</p></div>
+      <div><b>3</b><h3>Horario</h3><p>Antes de abrir o al terminar la consulta, para no detener la atención.</p></div>
+      <div><b>4</b><h3>Persona clave</h3><p>Una por área, para apoyar al equipo desde el primer día.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band firma" style="padding-top:0" aria-label="Firma">
+  <div class="in">
+    <img src="agustin.jpg" alt="Agustín Lozano" width="320" height="320">
+    <div>
+      <p class="nota">Cualquier duda sobre la capacitación o el arranque, con gusto la vemos.</p>
+      <p class="nom">Agustín Lozano</p>
+      <p class="cargo">CEO y fundador · Flow Hub</p>
+      <div class="enl">
+        <a href="https://www.linkedin.com/in/coach-lozano/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg> LinkedIn</a>
+        <a href="mailto:agustin.lozano@flowhub.team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> agustin.lozano@flowhub.team</a>
+        <a href="https://flowhub.team" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> flowhub.team</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-top:28px;padding-bottom:36px">
+  <p class="pie">Medical Hub · Centro de Visión Monte Sinaí y Óptica Shalom · Propuesta de capacitación, diciembre de 2026</p>
+</footer>
+
+</body>
+</html>
